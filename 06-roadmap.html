@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wimpy — 06 Roadmap & Go-to-Market</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#0D0D0D;--surface:#1A1A1A;--surface2:#222;--border:#2A2A2A;--gold:#F0A500;--gold-light:#FFD166;--text:#F5F5F5;--muted:#888;--green:#22C55E;--amber:#F59E0B;--red:#EF4444}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,13,13,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:64px}
+  .nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .nav-logo svg{width:32px;height:32px}
+  .wimpy-mark{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+  .nav-logo span{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--text)}
+  .nav-logo span em{color:var(--gold);font-style:normal}
+  .nav-links{display:flex;gap:8px}
+  .nav-links a{font-size:12px;color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:6px;transition:all 150ms}
+  .nav-links a:hover{color:var(--text);background:var(--surface)}
+  .nav-links a.active{color:var(--gold);background:rgba(240,165,0,0.1)}
+  .page-nav{display:flex;gap:12px}
+  .page-nav a{font-size:12px;color:var(--muted);text-decoration:none;padding:6px 14px;border:1px solid var(--border);border-radius:6px;transition:all 150ms}
+  .page-nav a:hover{color:var(--text);border-color:var(--gold)}
+  .wrap{max-width:960px;margin:0 auto;padding:100px 48px 80px}
+  .page-header{margin-bottom:64px}
+  .page-tag{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+  .page-header h1{font-family:'Syne',sans-serif;font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1.05;letter-spacing:-2px;margin-bottom:20px}
+  .page-header h1 em{font-style:normal;color:var(--gold)}
+  .page-header p{font-size:18px;color:var(--muted);font-weight:300;line-height:1.7;max-width:620px}
+  section{margin-bottom:72px}
+  .section-label{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;display:flex;align-items:center;gap:12px}
+  .section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+  h2{font-family:'Syne',sans-serif;font-size:28px;font-weight:700;margin-bottom:16px}
+  h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:8px}
+  p{font-size:15px;color:#C0C0C0;line-height:1.75;font-weight:300;margin-bottom:16px}
+  strong{color:var(--text);font-weight:500}
+
+  /* TIMELINE */
+  .timeline{position:relative;padding-left:40px}
+  .timeline::before{content:'';position:absolute;left:12px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--gold),rgba(240,165,0,0.1))}
+  .tl-item{position:relative;margin-bottom:40px}
+  .tl-item:last-child{margin-bottom:0}
+  .tl-dot{position:absolute;left:-34px;top:4px;width:14px;height:14px;border-radius:50%;border:2px solid var(--gold);background:var(--bg)}
+  .tl-dot.done{background:var(--gold)}
+  .tl-dot.next{background:var(--gold);box-shadow:0 0 12px rgba(240,165,0,0.5)}
+  .tl-dot.pending{border-color:var(--border);background:var(--bg)}
+  .tl-phase{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .tl-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:8px}
+  .tl-body{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px}
+  .tl-body.next-body{border-color:rgba(240,165,0,0.3);background:rgba(240,165,0,0.04)}
+  .tl-status{display:inline-block;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;margin-bottom:12px}
+  .tl-status.done{background:rgba(34,197,94,0.1);color:var(--green)}
+  .tl-status.next{background:rgba(240,165,0,0.15);color:var(--gold)}
+  .tl-status.pending{background:rgba(255,255,255,0.05);color:var(--muted)}
+  .tl-body p{font-size:14px;margin-bottom:12px}
+  .tl-body p:last-child{margin-bottom:0}
+  .tl-tasks{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .tl-tasks li{font-size:13px;color:#C0C0C0;padding-left:16px;position:relative}
+  .tl-tasks li::before{content:'→';position:absolute;left:0;color:var(--gold);font-size:11px}
+
+  /* GTM */
+  .gtm-phases{display:flex;flex-direction:column;gap:4px;margin-bottom:40px}
+  .gtm-phase{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px 24px;display:grid;grid-template-columns:28px 160px 1fr auto;gap:16px;align-items:start}
+  .gtm-num{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:rgba(240,165,0,0.3);padding-top:2px}
+  .gtm-when{font-size:13px;color:var(--gold);font-weight:500}
+  .gtm-desc h4{font-size:14px;font-weight:600;margin-bottom:4px}
+  .gtm-desc p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+  .gtm-pill{font-size:11px;font-weight:700;padding:4px 10px;border-radius:100px;white-space:nowrap;margin-top:2px}
+  .gtm-pill.build{background:rgba(240,165,0,0.1);color:var(--gold)}
+  .gtm-pill.validate{background:rgba(34,197,94,0.1);color:var(--green)}
+  .gtm-pill.sell{background:rgba(167,139,250,0.1);color:#A78BFA}
+  .gtm-pill.scale{background:rgba(239,68,68,0.1);color:var(--red)}
+
+  /* RIYADH */
+  .riyadh-card{background:var(--surface);border:1px solid rgba(240,165,0,0.3);border-radius:16px;padding:32px;display:grid;grid-template-columns:72px 1fr;gap:24px;align-items:start;margin-bottom:48px}
+  .riyadh-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#F0A500,#FFD166);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:24px;color:#000;flex-shrink:0}
+  .riyadh-name{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;margin-bottom:4px}
+  .riyadh-role{font-size:13px;color:var(--gold);font-weight:500;margin-bottom:16px}
+  .riyadh-duties{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .duty{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;padding:12px;font-size:13px;color:#C0C0C0}
+  .duty strong{display:block;color:var(--text);margin-bottom:3px;font-size:12px}
+
+  /* FIRST CUSTOMER */
+  .first-customer{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:32px}
+  .fc-steps{display:flex;flex-direction:column;gap:0}
+  .fc-step{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--border);align-items:start}
+  .fc-step:last-child{border-bottom:none;padding-bottom:0}
+  .fc-step-num{width:32px;height:32px;border-radius:50%;background:rgba(240,165,0,0.1);border:1px solid rgba(240,165,0,0.3);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--gold);flex-shrink:0;margin-top:2px}
+  .fc-step h4{font-size:14px;font-weight:600;margin-bottom:4px}
+  .fc-step p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+
+  /* NORTH STAR */
+  .north-star{background:linear-gradient(135deg,rgba(240,165,0,0.08),rgba(240,165,0,0.02));border:1px solid rgba(240,165,0,0.3);border-radius:16px;padding:40px;text-align:center;position:relative;overflow:hidden}
+  .north-star::before{content:'';position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:200px;height:200px;background:radial-gradient(circle,rgba(240,165,0,0.15),transparent 70%);pointer-events:none}
+  .ns-label{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+  .ns-title{font-family:'Syne',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:800;line-height:1.1;letter-spacing:-1px;margin-bottom:16px}
+  .ns-title em{font-style:normal;color:var(--gold)}
+  .ns-sub{font-size:16px;color:var(--muted);line-height:1.6;max-width:520px;margin:0 auto}
+
+  footer{border-top:1px solid var(--border);padding:24px 48px;display:flex;align-items:center;justify-content:space-between;margin-top:80px}
+  footer p{font-size:12px;color:var(--muted)}
+  .footer-nav{display:flex;gap:16px}
+  .footer-nav a{font-size:12px;color:var(--muted);text-decoration:none;transition:color 150ms}
+  .footer-nav a:hover{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <svg viewBox="0 0 36 36"><polyline class="wimpy-mark" points="2,22 7,22 10,10 14,28 18,16 22,24 26,18 29,22 34,22"/></svg>
+    <span>Wimpy<em>.</em></span>
+  </a>
+  <div class="nav-links">
+    <a href="01-executive-summary.html">01 Executive Summary</a>
+    <a href="02-market-analysis.html">02 Market</a>
+    <a href="03-product-features.html">03 Product</a>
+    <a href="04-technical-architecture.html">04 Technical</a>
+    <a href="05-business-model.html">05 Business</a>
+    <a href="06-roadmap.html" class="active">06 Roadmap</a>
+  </div>
+  <div class="page-nav">
+    <a href="05-business-model.html">← Previous</a>
+    <a href="index.html">Index →</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <div class="page-header">
+    <div class="page-tag">06 — Roadmap & Go-to-Market</div>
+    <h1>Build. Validate.<br><em>Then sell.</em></h1>
+    <p>Every phase in order. The TEN pilot plan. Riyadh's role. How the first paying customer arrives. And the north star that keeps everything pointed in the right direction.</p>
+  </div>
+
+  <section>
+    <div class="section-label">Go-to-Market Strategy — Four Phases</div>
+    <div class="gtm-phases">
+      <div class="gtm-phase">
+        <div class="gtm-num">1</div>
+        <div class="gtm-when">Now → 6 months</div>
+        <div class="gtm-desc"><h4>Build & Validate (TEN Group)</h4><p>Build the full product. Deploy on TEN's 1,500 devices. Run it for 3–6 months. Know it works at scale before selling it to anyone.</p></div>
+        <div class="gtm-pill build">Build</div>
+      </div>
+      <div class="gtm-phase">
+        <div class="gtm-num">2</div>
+        <div class="gtm-when">Month 4–8</div>
+        <div class="gtm-desc"><h4>First Commercial Customer (Cape Town)</h4><p>Riyadh identifies first paying customer from his existing network. Warm intro — no cold sales. TEN is the reference. "1,500 devices, here's the data."</p></div>
+        <div class="gtm-pill validate">Validate</div>
+      </div>
+      <div class="gtm-phase">
+        <div class="gtm-num">3</div>
+        <div class="gtm-when">Month 6–12</div>
+        <div class="gtm-desc"><h4>3–5 Known Customers (Warm Introductions)</h4><p>Not cold outreach. Edward and Riyadh's existing contacts. Companies they know. Each new customer gets onboarded personally. Feedback shapes V2.</p></div>
+        <div class="gtm-pill sell">Sell</div>
+      </div>
+      <div class="gtm-phase">
+        <div class="gtm-num">4</div>
+        <div class="gtm-when">Year 2+</div>
+        <div class="gtm-desc"><h4>Open Market — Africa First, Then Global</h4><p>Landing page live. Self-serve signup. Product-led growth — sign up → install → first value in 5 minutes without talking to anyone. Scale via word-of-mouth in MSP communities.</p></div>
+        <div class="gtm-pill scale">Scale</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Riyadh Cloete — The Cape Town Operation</div>
+    <div class="riyadh-card">
+      <div class="riyadh-avatar">RC</div>
+      <div>
+        <div class="riyadh-name">Riyadh Cloete</div>
+        <div class="riyadh-role">Sales Partner — Cape Town, South Africa</div>
+        <div class="riyadh-duties">
+          <div class="duty"><strong>Entity Setup</strong>Register South African Pty Ltd company</div>
+          <div class="duty"><strong>Banking</strong>ZAR bank account for local transactions</div>
+          <div class="duty"><strong>First Customers</strong>Identify 3–5 SA businesses from his network</div>
+          <div class="duty"><strong>Local Relationships</strong>Face-to-face — something Edward can't do from London</div>
+          <div class="duty"><strong>Market Intelligence</strong>What SA MSPs and IT teams actually need</div>
+          <div class="duty"><strong>Currency</strong>Removes USD billing barrier for South African customers</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">The Full Build Roadmap</div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot done"></div>
+        <div class="tl-phase">Phase 1 — Completed</div>
+        <div class="tl-title">Documentation & Architecture</div>
+        <div class="tl-body">
+          <div class="tl-status done">✓ Done</div>
+          <ul class="tl-tasks">
+            <li>V1 root causes identified (mock data + packet size)</li>
+            <li>V2 architecture designed — heartbeat/full-scan split</li>
+            <li>All planning documentation written</li>
+            <li>GitHub repos researched — Frankenstein feature list built</li>
+            <li>Two-layer product model confirmed</li>
+            <li>Business model validated — $18/month Azure, $2/device revenue</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot next"></div>
+        <div class="tl-phase">Phase 2 — DO NEXT</div>
+        <div class="tl-title">Agent Rebuild</div>
+        <div class="tl-body next-body">
+          <div class="tl-status next">▶ Start this session</div>
+          <p>Rebuild the agent from scratch. No leftovers from V1. Clean, fast, correct.</p>
+          <ul class="tl-tasks">
+            <li>Python 3.11 agent using psutil (no WMI calls — avoids V1 packet-size bug)</li>
+            <li>Heartbeat every 30 min — 2KB JSON payload</li>
+            <li>Full scan once/day at 02:00 + ±10 min random offset</li>
+            <li>pywin32 — registers as proper Windows service</li>
+            <li>PyInstaller — compiles to single .exe, no Python runtime needed</li>
+            <li>Custom checks runner — reads tenant config, runs named checks</li>
+            <li>Offline queue — stores heartbeats if no internet, batch-sends on reconnect</li>
+            <li>Test on Edward's home laptop first</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot pending"></div>
+        <div class="tl-phase">Phase 3 — After Phase 2</div>
+        <div class="tl-title">Central Server — Multi-tenant FastAPI</div>
+        <div class="tl-body">
+          <div class="tl-status pending">Pending</div>
+          <ul class="tl-tasks">
+            <li>FastAPI server — receives heartbeats, validates API key + tenant_id</li>
+            <li>Azure SQL schema — devices, heartbeats, tenants, checks tables</li>
+            <li>Threshold engine — green/amber/red logic with hysteresis (3 consecutive checks)</li>
+            <li>Health score calculation — weighted across all signals</li>
+            <li>Weekly digest job — Monday 07:00, plain-English email via Resend</li>
+            <li>Deploy to Azure App Service B1</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot pending"></div>
+        <div class="tl-phase">Phase 4 — After Phase 3</div>
+        <div class="tl-title">Authentication Layer</div>
+        <div class="tl-body">
+          <div class="tl-status pending">Pending</div>
+          <ul class="tl-tasks">
+            <li>Standalone track: email + password login, bcrypt hashing, JWT sessions</li>
+            <li>TEN track: Entra SSO via MSAL (same pattern as PRISM, TenComms)</li>
+            <li>Both tracks share the same agent and server — config difference only</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot pending"></div>
+        <div class="tl-phase">Phase 5 — After Phase 4</div>
+        <div class="tl-title">React Dashboard</div>
+        <div class="tl-body">
+          <div class="tl-status pending">Pending</div>
+          <ul class="tl-tasks">
+            <li>Fleet heat map — device cards, health score, green/amber/red</li>
+            <li>Group by office, sort by score, filter by status</li>
+            <li>Device detail modal — opens on click, full signal breakdown, timeline</li>
+            <li>On-demand log pull — red card clicked → fetch last 24h from device</li>
+            <li>UI design: near-black + amber/gold, Syne + Inter fonts (Wimpy brand)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot pending"></div>
+        <div class="tl-phase">Phase 6 — After Phase 5</div>
+        <div class="tl-title">GitHub CI/CD + Azure Deployment</div>
+        <div class="tl-body">
+          <div class="tl-status pending">Pending</div>
+          <ul class="tl-tasks">
+            <li>GitHub Actions: push to main → deploy to Azure App Service in &lt;3 minutes</li>
+            <li>Separate GitHub repos: wimpy-agent, wimpy-server, wimpy-dashboard</li>
+            <li>Environment variables in Azure (never in code)</li>
+            <li>Both tracks deploy independently from their own branches</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot pending"></div>
+        <div class="tl-phase">Phase 7 — First Real Test</div>
+        <div class="tl-title">TEN Pilot — 5 Devices</div>
+        <div class="tl-body">
+          <div class="tl-status pending">Pending</div>
+          <ul class="tl-tasks">
+            <li>Install agent on 5 known TEN machines (Edward's + 4 volunteers)</li>
+            <li>Verify heartbeats flow correctly — real data, zero mock data tolerance</li>
+            <li>Confirm health scores are accurate against what we know about those machines</li>
+            <li>Confirm custom checks (TenMAID, Genesys, Netskope) report correctly</li>
+            <li>Run for 2 weeks minimum before Phase 8</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot pending"></div>
+        <div class="tl-phase">Phase 8 — At Scale</div>
+        <div class="tl-title">Intune Rollout — All 1,500 TEN Devices</div>
+        <div class="tl-body">
+          <div class="tl-status pending">Pending</div>
+          <ul class="tl-tasks">
+            <li>Raj packages .exe as Intune app with TEN config.json embedded</li>
+            <li>Staged rollout — London first, then other offices</li>
+            <li>Monitor dashboard device count rising in real time</li>
+            <li>First genuine fleet-wide picture of TEN device health</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot pending"></div>
+        <div class="tl-phase">Phase 9 — Commercial</div>
+        <div class="tl-title">Onboarding Flow + First Paying Customer</div>
+        <div class="tl-body">
+          <div class="tl-status pending">Pending</div>
+          <ul class="tl-tasks">
+            <li>Signup page → email + password → get API key → download pre-configured .exe</li>
+            <li>Total time from signup to first heartbeat: &lt;5 minutes</li>
+            <li>Riyadh introduces first Cape Town customer</li>
+            <li>Onboard manually — stay close, get feedback, improve</li>
+            <li>First dollar of revenue</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot pending"></div>
+        <div class="tl-phase">Phase 10 — Growth</div>
+        <div class="tl-title">3–5 Known Customers + V2 Features</div>
+        <div class="tl-body">
+          <div class="tl-status pending">Pending</div>
+          <ul class="tl-tasks">
+            <li>Warm introductions — Edward and Riyadh's networks</li>
+            <li>No cold sales until product is proven with 5 customers</li>
+            <li>Build V2 features based on real feedback (CVE matching, auto-remediation)</li>
+            <li>SA entity operational, ZAR billing live</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot pending"></div>
+        <div class="tl-phase">Phase 11 — Scale</div>
+        <div class="tl-title">Open Market Launch</div>
+        <div class="tl-body">
+          <div class="tl-status pending">Pending</div>
+          <ul class="tl-tasks">
+            <li>wimpy.io (or similar) landing page live — pricing visible, self-serve signup</li>
+            <li>Product-led growth: sign up → install → value in 5 minutes without talking to anyone</li>
+            <li>Post in r/msp, r/sysadmin, South African MSP communities</li>
+            <li>Africa first. Then English-speaking markets. Then global.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">First Customer Playbook</div>
+    <div class="first-customer">
+      <div class="fc-steps">
+        <div class="fc-step">
+          <div class="fc-step-num">1</div>
+          <div><h4>Riyadh identifies the target</h4><p>Someone in his network. A company he knows personally. 20–200 devices. Has at least 1 IT person. Already frustrated with their current monitoring (or lack of one).</p></div>
+        </div>
+        <div class="fc-step">
+          <div class="fc-step-num">2</div>
+          <div><h4>The reference conversation</h4><p>"We built this tool. We run it on 1,500 devices at Ten Lifestyle Group in London, Cape Town, Tokyo. Here's the dashboard. Here's real data. We want to give you 30 days free to try it on your fleet."</p></div>
+        </div>
+        <div class="fc-step">
+          <div class="fc-step-num">3</div>
+          <div><h4>Free trial — no credit card</h4><p>They sign up. Riyadh or Edward installs the agent on 5 of their devices in a 30-minute call. First heartbeats come in live during the call. They see their own data immediately.</p></div>
+        </div>
+        <div class="fc-step">
+          <div class="fc-step-num">4</div>
+          <div><h4>30-day check-in</h4><p>Call to review: "What did you find? Did anything surprise you? What would make this more useful?" Every answer improves the product for every future customer.</p></div>
+        </div>
+        <div class="fc-step">
+          <div class="fc-step-num">5</div>
+          <div><h4>Convert to paid</h4><p>$2/device/month. No contract. No minimum. Just an email saying "continue." First payment arrives. First real revenue. The business exists.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="north-star">
+      <div class="ns-label">The North Star</div>
+      <div class="ns-title">The monitoring tool that works<br>for <em>everyone NinjaOne ignores.</em></div>
+      <div class="ns-sub">Every decision — pricing, features, complexity level, language, minimum commitment — gets evaluated against this. If it makes Wimpy harder for a small African IT team to use, it doesn't ship.</div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>Wimpy Master Plan — 06 Roadmap & Go-to-Market — December 2026</p>
+  <div class="footer-nav">
+    <a href="05-business-model.html">← Business Model</a>
+    <a href="index.html">Back to Index →</a>
+  </div>
+</footer>
+
+</body>
+</html>

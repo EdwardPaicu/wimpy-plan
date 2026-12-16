@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wimpy — 03 Product & Features</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#0D0D0D;--surface:#1A1A1A;--surface2:#222;--border:#2A2A2A;--gold:#F0A500;--gold-light:#FFD166;--text:#F5F5F5;--muted:#888;--green:#22C55E;--amber:#F59E0B;--red:#EF4444}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,13,13,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:64px}
+  .nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .nav-logo svg{width:32px;height:32px}
+  .wimpy-mark{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+  .nav-logo span{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--text)}
+  .nav-logo span em{color:var(--gold);font-style:normal}
+  .nav-links{display:flex;gap:8px}
+  .nav-links a{font-size:12px;color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:6px;transition:all 150ms}
+  .nav-links a:hover{color:var(--text);background:var(--surface)}
+  .nav-links a.active{color:var(--gold);background:rgba(240,165,0,0.1)}
+  .page-nav{display:flex;gap:12px}
+  .page-nav a{font-size:12px;color:var(--muted);text-decoration:none;padding:6px 14px;border:1px solid var(--border);border-radius:6px;transition:all 150ms}
+  .page-nav a:hover{color:var(--text);border-color:var(--gold)}
+  .wrap{max-width:960px;margin:0 auto;padding:100px 48px 80px}
+  .page-header{margin-bottom:64px}
+  .page-tag{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+  .page-header h1{font-family:'Syne',sans-serif;font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1.05;letter-spacing:-2px;margin-bottom:20px}
+  .page-header h1 em{font-style:normal;color:var(--gold)}
+  .page-header p{font-size:18px;color:var(--muted);font-weight:300;line-height:1.7;max-width:620px}
+  section{margin-bottom:72px}
+  .section-label{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;display:flex;align-items:center;gap:12px}
+  .section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+  h2{font-family:'Syne',sans-serif;font-size:28px;font-weight:700;margin-bottom:16px;letter-spacing:-0.5px}
+  h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:8px}
+  p{font-size:15px;color:#C0C0C0;line-height:1.75;font-weight:300;margin-bottom:16px}
+  strong{color:var(--text);font-weight:500}
+
+  /* DASHBOARD MOCKUP */
+  .dashboard-preview{background:#111;border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:48px}
+  .dash-topbar{background:#0A0A0A;border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+  .dash-title{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px}
+  .dash-title .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:blink 2s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0.4}}
+  .dash-stats{display:flex;gap:24px}
+  .dash-stat{text-align:center}
+  .dash-stat .v{font-family:'Syne',sans-serif;font-weight:700;font-size:18px}
+  .dash-stat .l{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+  .dash-stat.g .v{color:var(--green)}
+  .dash-stat.a .v{color:var(--amber)}
+  .dash-stat.r .v{color:var(--red)}
+  .dash-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:20px}
+  .device-card{background:var(--surface);border-radius:8px;padding:12px 10px;cursor:pointer;transition:all 150ms;border:1px solid transparent;position:relative}
+  .device-card:hover{transform:translateY(-1px);border-color:rgba(255,255,255,0.1)}
+  .device-card.green{border-top:2px solid var(--green)}
+  .device-card.amber{border-top:2px solid var(--amber)}
+  .device-card.red{border-top:2px solid var(--red);background:#1f1010}
+  .device-card .dc-name{font-size:11px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+  .device-card .dc-user{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:8px}
+  .device-card .dc-score{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;line-height:1}
+  .device-card.green .dc-score{color:var(--green)}
+  .device-card.amber .dc-score{color:var(--amber)}
+  .device-card.red .dc-score{color:var(--red)}
+  .device-card .dc-status{font-size:10px;margin-top:2px;color:var(--muted)}
+  .device-card .dc-alert{position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+
+  /* TIER CARDS */
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:48px}
+  .tier{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+  .tier-header{padding:24px;border-bottom:1px solid var(--border)}
+  .tier-tag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+  .tier-tag.v1{color:var(--green)}
+  .tier-tag.v2{color:var(--gold)}
+  .tier-tag.pr{color:#A78BFA}
+  .tier h3{font-size:16px;margin-bottom:4px}
+  .tier-when{font-size:12px;color:var(--muted)}
+  .tier-body{padding:20px 24px}
+  .tier-body ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .tier-body ul li{font-size:13px;color:#C0C0C0;padding-left:18px;position:relative;line-height:1.4}
+  .tier-body ul li::before{content:'';position:absolute;left:0;top:6px;width:5px;height:5px;border-radius:50%}
+  .tier.v1 .tier-body ul li::before{background:var(--green)}
+  .tier.v2 .tier-body ul li::before{background:var(--gold)}
+  .tier.pr .tier-body ul li::before{background:#A78BFA}
+  .tier.featured{border-color:rgba(240,165,0,0.4);background:linear-gradient(180deg,rgba(240,165,0,0.04) 0%,var(--surface) 100%)}
+
+  /* FEATURE DETAIL */
+  .feature-list{display:flex;flex-direction:column;gap:16px}
+  .feature-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;display:grid;grid-template-columns:48px 1fr auto;gap:20px;align-items:start;transition:border-color 150ms}
+  .feature-item:hover{border-color:rgba(240,165,0,0.2)}
+  .fi-icon{width:48px;height:48px;background:rgba(240,165,0,0.08);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+  .fi-body h3{font-size:15px;margin-bottom:6px}
+  .fi-body p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+  .fi-body .fi-source{font-size:11px;color:rgba(240,165,0,0.5);margin-top:8px;font-style:italic}
+  .fi-tier{flex-shrink:0}
+  .tier-pill{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:100px}
+  .tier-pill.v1{background:rgba(34,197,94,0.1);color:var(--green)}
+  .tier-pill.v2{background:rgba(240,165,0,0.1);color:var(--gold)}
+  .tier-pill.pr{background:rgba(167,139,250,0.1);color:#A78BFA}
+
+  /* CUSTOM CHECKS */
+  .checks-box{background:var(--surface);border:1px solid rgba(240,165,0,0.3);border-radius:16px;padding:32px;margin-bottom:48px}
+  .checks-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px}
+  .checks-col h4{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+  .check-item{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+  .check-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+  .check-dot.g{background:var(--green)}
+  .check-dot.a{background:var(--amber)}
+  .check-dot.r{background:var(--red)}
+  .check-name{font-size:13px;font-weight:500}
+  .check-val{margin-left:auto;font-size:12px;color:var(--muted);font-family:'Inter',monospace}
+
+  /* TWO LAYER */
+  .two-layer{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .layer{background:var(--surface);border-radius:12px;padding:28px}
+  .layer.core{border:1px solid var(--border)}
+  .layer.custom{border:1px solid rgba(240,165,0,0.3)}
+  .layer-tag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;padding:4px 10px;border-radius:4px;display:inline-block}
+  .layer.core .layer-tag{background:rgba(255,255,255,0.05);color:var(--muted)}
+  .layer.custom .layer-tag{background:rgba(240,165,0,0.1);color:var(--gold)}
+  .layer ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .layer ul li{font-size:13px;color:#C0C0C0;padding-left:16px;position:relative}
+  .layer ul li::before{content:'→';position:absolute;left:0;font-size:11px;top:1px}
+  .layer.core ul li::before{color:var(--muted)}
+  .layer.custom ul li::before{color:var(--gold)}
+  .moat-label{margin-top:16px;font-size:12px;padding:8px 12px;background:rgba(240,165,0,0.08);border-radius:6px;color:var(--gold);text-align:center;font-weight:500}
+
+  footer{border-top:1px solid var(--border);padding:24px 48px;display:flex;align-items:center;justify-content:space-between;margin-top:80px}
+  footer p{font-size:12px;color:var(--muted)}
+  .footer-nav{display:flex;gap:16px}
+  .footer-nav a{font-size:12px;color:var(--muted);text-decoration:none;transition:color 150ms}
+  .footer-nav a:hover{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <svg viewBox="0 0 36 36"><polyline class="wimpy-mark" points="2,22 7,22 10,10 14,28 18,16 22,24 26,18 29,22 34,22"/></svg>
+    <span>Wimpy<em>.</em></span>
+  </a>
+  <div class="nav-links">
+    <a href="01-executive-summary.html">01 Executive Summary</a>
+    <a href="02-market-analysis.html">02 Market</a>
+    <a href="03-product-features.html" class="active">03 Product</a>
+    <a href="04-technical-architecture.html">04 Technical</a>
+    <a href="05-business-model.html">05 Business</a>
+    <a href="06-roadmap.html">06 Roadmap</a>
+  </div>
+  <div class="page-nav">
+    <a href="02-market-analysis.html">← Previous</a>
+    <a href="04-technical-architecture.html">Next →</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <div class="page-header">
+    <div class="page-tag">03 — Product & Features</div>
+    <h1>What Wimpy <em>does.</em></h1>
+    <p>The full feature set across three tiers. What ships in V1, what comes after the TEN pilot, and what becomes the premium product that funds everything else.</p>
+  </div>
+
+  <section>
+    <div class="section-label">The Dashboard — What You See</div>
+    <p>One screen. Every device. The whole fleet at a glance. No login needed to know if something is wrong — you feel it the moment you open the tab.</p>
+    <div class="dashboard-preview">
+      <div class="dash-topbar">
+        <div class="dash-title">
+          <div class="dot"></div>
+          Wimpy Fleet — TEN Group
+        </div>
+        <div class="dash-stats">
+          <div class="dash-stat g"><div class="v">1,431</div><div class="l">Healthy</div></div>
+          <div class="dash-stat a"><div class="v">47</div><div class="l">Amber</div></div>
+          <div class="dash-stat r"><div class="v">22</div><div class="l">Red</div></div>
+        </div>
+      </div>
+      <div class="dash-grid">
+        <div class="device-card green"><div class="dc-name">DESKTOP-LDN-042</div><div class="dc-user">j.smith@ten.com</div><div class="dc-score">94</div><div class="dc-status">All signals healthy</div></div>
+        <div class="device-card green"><div class="dc-name">LAPTOP-CPT-018</div><div class="dc-user">r.cloete@ten.com</div><div class="dc-score">88</div><div class="dc-status">Last seen 4m ago</div></div>
+        <div class="device-card amber"><div class="dc-name">LAPTOP-TKO-007</div><div class="dc-user">h.tanaka@ten.com</div><div class="dc-score">61</div><div class="dc-status">Wi-Fi: -79dBm</div></div>
+        <div class="device-card red"><div class="dc-alert"></div><div class="dc-name">DESKTOP-NYC-033</div><div class="dc-user">m.johnson@ten.com</div><div class="dc-score">28</div><div class="dc-status">Disk: 94% · Offline 2h</div></div>
+        <div class="device-card green"><div class="dc-name">LAPTOP-BRZ-011</div><div class="dc-user">c.silva@ten.com</div><div class="dc-score">91</div><div class="dc-status">Last seen 12m ago</div></div>
+        <div class="device-card amber"><div class="dc-name">DESKTOP-LDN-055</div><div class="dc-user">k.patel@ten.com</div><div class="dc-score">58</div><div class="dc-status">Disk forecast: 9 days</div></div>
+        <div class="device-card green"><div class="dc-name">LAPTOP-MXC-022</div><div class="dc-user">l.garcia@ten.com</div><div class="dc-score">96</div><div class="dc-status">All signals healthy</div></div>
+        <div class="device-card red"><div class="dc-alert"></div><div class="dc-name">LAPTOP-LDN-089</div><div class="dc-user">t.wilson@ten.com</div><div class="dc-score">19</div><div class="dc-status">TenMAID: FAIL · VPN: OFF</div></div>
+        <div class="device-card green"><div class="dc-name">DESKTOP-CPT-004</div><div class="dc-user">a.nkosi@ten.com</div><div class="dc-score">82</div><div class="dc-status">Last seen 8m ago</div></div>
+        <div class="device-card amber"><div class="dc-name">LAPTOP-TKO-031</div><div class="dc-user">y.yamamoto@ten.com</div><div class="dc-score">67</div><div class="dc-status">Battery health: 71%</div></div>
+        <div class="device-card green"><div class="dc-name">DESKTOP-LDN-071</div><div class="dc-user">s.brown@ten.com</div><div class="dc-score">90</div><div class="dc-status">All signals healthy</div></div>
+        <div class="device-card amber"><div class="dc-name">LAPTOP-NYC-014</div><div class="dc-user">d.chen@ten.com</div><div class="dc-score">55</div><div class="dc-status">Chrome: outdated</div></div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);text-align:center">↑ Interactive mockup — green cards are healthy, amber need attention, red need action now. Click any red card → full detail modal.</p>
+  </section>
+
+  <section>
+    <div class="section-label">The Two-Layer Architecture</div>
+    <div class="two-layer">
+      <div class="layer core">
+        <div class="layer-tag">Layer 1 — Core product</div>
+        <h3>Works for any company</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6;margin:8px 0 0">No Microsoft 365. No MDM. Double-click install. Email + password login.</p>
+        <ul>
+          <li>CPU, memory, disk usage</li>
+          <li>Battery health & forecast</li>
+          <li>Uptime & last seen</li>
+          <li>Service states (critical services)</li>
+          <li>Online / offline status</li>
+          <li>OS patch level</li>
+          <li>Internet speed</li>
+          <li>Fleet heat map dashboard</li>
+          <li>Device timeline</li>
+          <li>0–100 health score</li>
+        </ul>
+      </div>
+      <div class="layer custom">
+        <div class="layer-tag">Layer 2 — Custom checks</div>
+        <h3>Tenant-configurable signals</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6;margin:8px 0 0">Any tenant defines their own named checks. Results surface on every device card.</p>
+        <ul>
+          <li>TEN's bundle: TenMAID reachability</li>
+          <li>TEN's bundle: Genesys platform status</li>
+          <li>TEN's bundle: Netskope agent running</li>
+          <li>TEN's bundle: Chrome version compliance</li>
+          <li>TEN's bundle: ShiftSync API health</li>
+          <li>Any customer: HTTP endpoint ping</li>
+          <li>Any customer: process running check</li>
+          <li>Any customer: custom script result</li>
+        </ul>
+        <div class="moat-label">This is the product moat. No $2/month tool offers this.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Feature Tiers</div>
+    <div class="tiers">
+      <div class="tier v1">
+        <div class="tier-header">
+          <div class="tier-tag v1">V1 — Ships first</div>
+          <h3>Must-Have Features</h3>
+          <div class="tier-when">Phases 2–6 · TEN pilot → first customers</div>
+        </div>
+        <div class="tier-body">
+          <ul>
+            <li>Fleet heat map — green/amber/red cards</li>
+            <li>0–100 health score per device</li>
+            <li>Device timeline — full change log</li>
+            <li>Disk-full forecast — "full in 11 days"</li>
+            <li>Security posture score (AV, firewall, BitLocker, patches)</li>
+            <li>Maintenance windows — silence alerts on schedule</li>
+            <li>Summary-first / detail on-demand</li>
+            <li>Weekly plain-English digest email</li>
+            <li>Custom checks framework</li>
+            <li>Multi-tenant from day 1</li>
+            <li>Offline-first agent (queues heartbeats)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tier v2 featured">
+        <div class="tier-header">
+          <div class="tier-tag v2">V2 — After TEN pilot</div>
+          <h3>Growth Features</h3>
+          <div class="tier-when">After 3–6 months validated · First paying customers</div>
+        </div>
+        <div class="tier-body">
+          <ul>
+            <li>CVE matching — installed software vs NIST NVD feed</li>
+            <li>Auto-remediation — fix before alerting</li>
+            <li>Network discovery — find unmanaged devices</li>
+            <li>Wake-on-LAN via neighbour agent</li>
+            <li>Battery health & forecast ("replace in 4 months")</li>
+            <li>Temperature history — catch failing hardware early</li>
+            <li>Per-app network telemetry — "why is internet slow"</li>
+            <li>Cross-fleet spreading failure detection</li>
+            <li>Configuration drift detection</li>
+            <li>Four-eyes approval for mass actions</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tier pr">
+        <div class="tier-header">
+          <div class="tier-tag pr">Premium — Paid tier</div>
+          <h3>Enterprise Features</h3>
+          <div class="tier-when">After first paying customers · Upsell layer</div>
+        </div>
+        <div class="tier-body">
+          <ul>
+            <li>AI operator + risk engine — natural language commands</li>
+            <li>Geolocation tracking — stolen device detection</li>
+            <li>Warranty tracking — alert 30 days before expiry</li>
+            <li>Bitemporal history — "what did we know last Tuesday"</li>
+            <li>Printer supply monitoring + toner forecast</li>
+            <li>SNMP network device monitoring</li>
+            <li>Local currency billing (ZAR, NGN, KES)</li>
+            <li>White-label dashboard for MSPs</li>
+            <li>SSO via Entra / Google Workspace</li>
+            <li>API access + webhooks</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">The Frankenstein — What We Stole From Each Open-Source Tool</div>
+    <div class="feature-list">
+      <div class="feature-item">
+        <div class="fi-icon">🏗️</div>
+        <div class="fi-body">
+          <h3>Go Agent Architecture</h3>
+          <p>Outbound-only connections. Runs as a Windows service. No inbound ports needed. Proven at 4,600+ stars and years of production use. We adapt this for Python/PyInstaller.</p>
+          <div class="fi-source">From: Tactical RMM (amidaware/tacticalrmm) — ⭐ 4,600</div>
+        </div>
+        <div class="fi-tier"><span class="tier-pill v1">V1</span></div>
+      </div>
+      <div class="feature-item">
+        <div class="fi-icon">📊</div>
+        <div class="fi-body">
+          <h3>Summary-First / Detail On-Demand</h3>
+          <p>Agent always pushes a 2KB summary. Full diagnostic detail only pulled when you click a red card. Green devices: trust the summary, don't touch them. Red devices: fetch everything.</p>
+          <div class="fi-source">From: Spectra (nhdewitt/spectra) — Architecture match</div>
+        </div>
+        <div class="fi-tier"><span class="tier-pill v1">V1</span></div>
+      </div>
+      <div class="feature-item">
+        <div class="fi-icon">🌡️</div>
+        <div class="fi-body">
+          <h3>Fleet Heat Map Grid</h3>
+          <p>Device cards coloured by health score intensity. Group by office. Sort by worst. The whole fleet readable in 3 seconds. Colour intensity shows severity — not just red/green.</p>
+          <div class="fi-source">From: Octofleet (BenediktSchackenberg/octofleet) — ⭐ 34</div>
+        </div>
+        <div class="fi-tier"><span class="tier-pill v1">V1</span></div>
+      </div>
+      <div class="feature-item">
+        <div class="fi-icon">📉</div>
+        <div class="fi-body">
+          <h3>Disk-Full Forecast</h3>
+          <p>Least-squares trend from daily disk samples. "C: drive full in 11 days." Turns a reactive metric into a proactive warning. This is the whole point of Wimpy — know before the user calls.</p>
+          <div class="fi-source">From: RMMZit (Max-Zit/rmmzit) — ⭐ 24</div>
+        </div>
+        <div class="fi-tier"><span class="tier-pill v1">V1</span></div>
+      </div>
+      <div class="feature-item">
+        <div class="fi-icon">📋</div>
+        <div class="fi-body">
+          <h3>Device Timeline</h3>
+          <p>Every change logged: software installed, service stopped, went offline, disk jumped. "What happened right before this broke" answered instantly, without calling the user.</p>
+          <div class="fi-source">From: RustRMM (cozmoe0/rustrmm) + remotepower (tyxak/remotepower)</div>
+        </div>
+        <div class="fi-tier"><span class="tier-pill v1">V1</span></div>
+      </div>
+      <div class="feature-item">
+        <div class="fi-icon">🔁</div>
+        <div class="fi-body">
+          <h3>Auto-Remediation</h3>
+          <p>Check fails → run fix script automatically. Service stopped → restart it. Disk above 90% → cleanup script runs. Alert only fires if the auto-fix itself fails. Reduces noise by ~60%.</p>
+          <div class="fi-source">From: Roster (boonkerz/roster) + Breeze (LanternOps/breeze)</div>
+        </div>
+        <div class="fi-tier"><span class="tier-pill v2">V2</span></div>
+      </div>
+      <div class="feature-item">
+        <div class="fi-icon">🛡️</div>
+        <div class="fi-body">
+          <h3>Four-Eyes Approval for Mass Actions</h3>
+          <p>Before running a script on 500 devices, a second admin must approve. Prevents accidents. Essential once you have external customers trusting you with their fleet.</p>
+          <div class="fi-source">From: RustRMM (cozmoe0/rustrmm)</div>
+        </div>
+        <div class="fi-tier"><span class="tier-pill v2">V2</span></div>
+      </div>
+      <div class="feature-item">
+        <div class="fi-icon">🤖</div>
+        <div class="fi-body">
+          <h3>AI Operator with Risk Engine</h3>
+          <p>"Install 7-zip on all London devices." AI proposes the action. Human approves high-risk. Auto-executes low-risk. Critical actions blocked entirely. Risk policies per customer.</p>
+          <div class="fi-source">From: Breeze (LanternOps/breeze) + OpenRMM (openrmm-project/openrmm)</div>
+        </div>
+        <div class="fi-tier"><span class="tier-pill pr">Premium</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">The Custom Checks Framework — Live Example</div>
+    <div class="checks-box">
+      <h3 style="margin-bottom:8px">TEN Group — Custom Check Bundle</h3>
+      <p style="font-size:14px;color:var(--muted);margin:0">These are TEN-specific health signals that run alongside the core checks. No other tenant sees them. Any tenant can define their own equivalent bundle.</p>
+      <div class="checks-grid">
+        <div>
+          <h4>Device: DESKTOP-LDN-042 · j.smith</h4>
+          <div class="check-item"><div class="check-dot g"></div><div class="check-name">TenMAID connectivity</div><div class="check-val">OK · 42ms</div></div>
+          <div class="check-item"><div class="check-dot g"></div><div class="check-name">Genesys platform</div><div class="check-val">OK · 68ms</div></div>
+          <div class="check-item"><div class="check-dot g"></div><div class="check-name">Netskope agent</div><div class="check-val">Running</div></div>
+          <div class="check-item"><div class="check-dot g"></div><div class="check-name">Chrome version</div><div class="check-val">131.0 ✓</div></div>
+          <div class="check-item"><div class="check-dot g"></div><div class="check-name">ShiftSync API</div><div class="check-val">OK · 91ms</div></div>
+        </div>
+        <div>
+          <h4>Device: LAPTOP-LDN-089 · t.wilson (RED)</h4>
+          <div class="check-item"><div class="check-dot r"></div><div class="check-name">TenMAID connectivity</div><div class="check-val">FAIL — timeout</div></div>
+          <div class="check-item"><div class="check-dot a"></div><div class="check-name">Genesys platform</div><div class="check-val">Slow · 4,210ms</div></div>
+          <div class="check-item"><div class="check-dot r"></div><div class="check-name">Netskope agent</div><div class="check-val">NOT RUNNING</div></div>
+          <div class="check-item"><div class="check-dot a"></div><div class="check-name">Chrome version</div><div class="check-val">128.0 — outdated</div></div>
+          <div class="check-item"><div class="check-dot g"></div><div class="check-name">ShiftSync API</div><div class="check-val">OK · 110ms</div></div>
+        </div>
+      </div>
+    </div>
+    <p>The custom checks framework is what makes Wimpy a platform, not just a monitoring tool. TEN's bundle becomes the proof-of-concept. When the first paying customer arrives, they get the same framework configured for their own environment. That capability doesn't exist in any $2/month competitor.</p>
+  </section>
+
+</div>
+
+<footer>
+  <p>Wimpy Master Plan — 03 Product & Features — December 2026</p>
+  <div class="footer-nav">
+    <a href="02-market-analysis.html">← Market Analysis</a>
+    <a href="04-technical-architecture.html">Technical Architecture →</a>
+  </div>
+</footer>
+
+</body>
+</html>

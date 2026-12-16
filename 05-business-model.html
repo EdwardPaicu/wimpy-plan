@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wimpy — 05 Business Model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#0D0D0D;--surface:#1A1A1A;--surface2:#222;--border:#2A2A2A;--gold:#F0A500;--gold-light:#FFD166;--text:#F5F5F5;--muted:#888;--green:#22C55E;--amber:#F59E0B;--red:#EF4444}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,13,13,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:64px}
+  .nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .nav-logo svg{width:32px;height:32px}
+  .wimpy-mark{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+  .nav-logo span{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--text)}
+  .nav-logo span em{color:var(--gold);font-style:normal}
+  .nav-links{display:flex;gap:8px}
+  .nav-links a{font-size:12px;color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:6px;transition:all 150ms}
+  .nav-links a:hover{color:var(--text);background:var(--surface)}
+  .nav-links a.active{color:var(--gold);background:rgba(240,165,0,0.1)}
+  .page-nav{display:flex;gap:12px}
+  .page-nav a{font-size:12px;color:var(--muted);text-decoration:none;padding:6px 14px;border:1px solid var(--border);border-radius:6px;transition:all 150ms}
+  .page-nav a:hover{color:var(--text);border-color:var(--gold)}
+  .wrap{max-width:960px;margin:0 auto;padding:100px 48px 80px}
+  .page-header{margin-bottom:64px}
+  .page-tag{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+  .page-header h1{font-family:'Syne',sans-serif;font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1.05;letter-spacing:-2px;margin-bottom:20px}
+  .page-header h1 em{font-style:normal;color:var(--gold)}
+  .page-header p{font-size:18px;color:var(--muted);font-weight:300;line-height:1.7;max-width:620px}
+  section{margin-bottom:72px}
+  .section-label{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;display:flex;align-items:center;gap:12px}
+  .section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+  h2{font-family:'Syne',sans-serif;font-size:28px;font-weight:700;margin-bottom:16px;letter-spacing:-0.5px}
+  h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:8px}
+  p{font-size:15px;color:#C0C0C0;line-height:1.75;font-weight:300;margin-bottom:16px}
+  strong{color:var(--text);font-weight:500}
+
+  /* KEY NUMBERS */
+  .key-numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:48px}
+  .kn{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center}
+  .kn.gold{border-color:rgba(240,165,0,0.3);background:linear-gradient(135deg,rgba(240,165,0,0.06),var(--surface))}
+  .kn .val{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;color:var(--gold);line-height:1;margin-bottom:6px}
+  .kn .lbl{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;line-height:1.5}
+
+  /* REVENUE TABLE */
+  .rev-table{width:100%;border-collapse:collapse;margin-bottom:16px}
+  .rev-table th{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 16px;border-bottom:1px solid var(--border)}
+  .rev-table td{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,0.04);font-size:14px;color:#C0C0C0}
+  .rev-table tr:last-child td{border-bottom:none}
+  .rev-table td:first-child{color:var(--text);font-weight:500}
+  .rev-table td.gold{color:var(--gold);font-weight:600;font-family:'Syne',sans-serif}
+  .rev-table tr.highlight td{background:rgba(240,165,0,0.04)}
+
+  /* PRICING TIERS */
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:48px}
+  .price-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+  .price-card.featured{border-color:rgba(240,165,0,0.4)}
+  .price-header{padding:28px 24px 20px;border-bottom:1px solid var(--border);position:relative}
+  .price-header.featured-h{background:linear-gradient(135deg,rgba(240,165,0,0.08),transparent)}
+  .price-tier{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .price-tier.g{color:var(--green)}
+  .price-tier.gld{color:var(--gold)}
+  .price-tier.pu{color:#A78BFA}
+  .price-amount{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;color:var(--text);line-height:1}
+  .price-unit{font-size:13px;color:var(--muted);margin-top:4px}
+  .featured-badge{position:absolute;top:16px;right:16px;background:var(--gold);color:#000;font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;letter-spacing:1px}
+  .price-body{padding:20px 24px}
+  .price-body ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .price-body ul li{font-size:13px;color:#C0C0C0;padding-left:18px;position:relative;line-height:1.4}
+  .price-body ul li::before{content:'✓';position:absolute;left:0;color:var(--green);font-size:11px}
+
+  /* COST TABLE */
+  .cost-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:24px}
+  .cost-row{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,0.04)}
+  .cost-row:last-child{border-bottom:none}
+  .cost-row.header{background:rgba(255,255,255,0.03);padding:10px 20px}
+  .cost-row.header span{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+  .cost-row span{font-size:14px;color:#C0C0C0}
+  .cost-row span:first-child{color:var(--text);font-weight:500}
+  .cost-row span.gold{color:var(--gold);font-weight:600;font-family:'Syne',sans-serif}
+  .cost-row.total{background:rgba(240,165,0,0.04);border-top:1px solid rgba(240,165,0,0.2)}
+
+  /* ENTITY */
+  .entity-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .entity-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:28px}
+  .entity-card.sa{border-color:rgba(240,165,0,0.3)}
+  .entity-flag{font-size:28px;margin-bottom:12px}
+  .entity-card h3{margin-bottom:8px}
+  .entity-card ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .entity-card ul li{font-size:13px;color:#C0C0C0;padding-left:16px;position:relative}
+  .entity-card ul li::before{content:'→';position:absolute;left:0;font-size:11px;color:var(--gold)}
+
+  /* MOAT */
+  .moat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .moat-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px}
+  .moat-item h3{font-size:14px;margin-bottom:8px}
+  .moat-item p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+
+  footer{border-top:1px solid var(--border);padding:24px 48px;display:flex;align-items:center;justify-content:space-between;margin-top:80px}
+  footer p{font-size:12px;color:var(--muted)}
+  .footer-nav{display:flex;gap:16px}
+  .footer-nav a{font-size:12px;color:var(--muted);text-decoration:none;transition:color 150ms}
+  .footer-nav a:hover{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <svg viewBox="0 0 36 36"><polyline class="wimpy-mark" points="2,22 7,22 10,10 14,28 18,16 22,24 26,18 29,22 34,22"/></svg>
+    <span>Wimpy<em>.</em></span>
+  </a>
+  <div class="nav-links">
+    <a href="01-executive-summary.html">01 Executive Summary</a>
+    <a href="02-market-analysis.html">02 Market</a>
+    <a href="03-product-features.html">03 Product</a>
+    <a href="04-technical-architecture.html">04 Technical</a>
+    <a href="05-business-model.html" class="active">05 Business</a>
+    <a href="06-roadmap.html">06 Roadmap</a>
+  </div>
+  <div class="page-nav">
+    <a href="04-technical-architecture.html">← Previous</a>
+    <a href="06-roadmap.html">Next →</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <div class="page-header">
+    <div class="page-tag">05 — Business Model</div>
+    <h1>Simple math.<br><em>Serious margins.</em></h1>
+    <p>$2 in. ~$0.012 Azure cost per device per month. No VC. No salary overhead until there's revenue. The numbers work from device one.</p>
+  </div>
+
+  <div class="key-numbers">
+    <div class="kn gold"><div class="val">$2</div><div class="lbl">Revenue per device per month</div></div>
+    <div class="kn"><div class="val">$18</div><div class="lbl">Total Azure cost (all customers)</div></div>
+    <div class="kn"><div class="val">9</div><div class="lbl">Devices to cover Azure bill</div></div>
+    <div class="kn"><div class="val">99%</div><div class="lbl">Gross margin at 100 customers</div></div>
+  </div>
+
+  <section>
+    <div class="section-label">Pricing — What Customers Pay</div>
+    <div class="pricing">
+      <div class="price-card">
+        <div class="price-header">
+          <div class="price-tier g">Core — Standard</div>
+          <div class="price-amount">$2</div>
+          <div class="price-unit">per device / month · no contract</div>
+        </div>
+        <div class="price-body">
+          <ul>
+            <li>Fleet heat map dashboard</li>
+            <li>0–100 health score</li>
+            <li>Disk forecast</li>
+            <li>Device timeline</li>
+            <li>Security posture score</li>
+            <li>Weekly digest email</li>
+            <li>Custom checks framework</li>
+            <li>No minimum devices</li>
+            <li>Cancel any time</li>
+          </ul>
+        </div>
+      </div>
+      <div class="price-card featured">
+        <div class="price-header featured-h">
+          <div class="price-tier gld">Pro — Coming V2</div>
+          <div class="price-amount">$3</div>
+          <div class="price-unit">per device / month · no contract</div>
+          <div class="featured-badge">UPSELL</div>
+        </div>
+        <div class="price-body">
+          <ul>
+            <li>Everything in Core</li>
+            <li>CVE matching (NIST NVD)</li>
+            <li>Auto-remediation scripts</li>
+            <li>Network discovery</li>
+            <li>Wake-on-LAN</li>
+            <li>Battery forecast</li>
+            <li>Temperature history</li>
+            <li>Cross-fleet failure detection</li>
+            <li>Configuration drift alerts</li>
+          </ul>
+        </div>
+      </div>
+      <div class="price-card">
+        <div class="price-header">
+          <div class="price-tier pu">Enterprise — Premium</div>
+          <div class="price-amount">$5</div>
+          <div class="price-unit">per device / month · annual billing</div>
+        </div>
+        <div class="price-body">
+          <ul>
+            <li>Everything in Pro</li>
+            <li>AI operator + risk engine</li>
+            <li>Stolen device geolocation</li>
+            <li>Warranty tracking</li>
+            <li>Bitemporal audit history</li>
+            <li>Local currency billing</li>
+            <li>White-label dashboard</li>
+            <li>SSO (Entra / Google)</li>
+            <li>API access + webhooks</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--muted)">All tiers: published price. No quote required. No salesperson. Sign up → download → install → first heartbeat in 5 minutes.</p>
+  </section>
+
+  <section>
+    <div class="section-label">Unit Economics — Edward's Azure Cost</div>
+    <div class="cost-box">
+      <div class="cost-row header">
+        <span>Azure Resource</span><span>Tier</span><span>Monthly cost</span><span>Notes</span>
+      </div>
+      <div class="cost-row">
+        <span>App Service (server + dashboard)</span><span>B1 Linux</span><span>~$13</span><span>Always-on, managed SSL, handles 1,000s of devices</span>
+      </div>
+      <div class="cost-row">
+        <span>Azure SQL Database</span><span>Basic (2GB)</span><span>~$5</span><span>Scales to Standard (~$15) at ~5,000 devices</span>
+      </div>
+      <div class="cost-row total">
+        <span><strong>Total Azure</strong></span><span></span><span class="gold">~$18/month</span><span>Fixed regardless of customer count until ~1,000 devices</span>
+      </div>
+    </div>
+    <p><strong>The model:</strong> Edward pays one Azure bill. All customers share one multi-tenant server. Customers do NOT need their own Azure subscriptions. The $18/month is Edward's infrastructure cost — it barely moves until he has hundreds of customers.</p>
+  </section>
+
+  <section>
+    <div class="section-label">Revenue Projections</div>
+    <table class="rev-table">
+      <thead>
+        <tr>
+          <th>Milestone</th>
+          <th>Customers</th>
+          <th>Avg devices</th>
+          <th>Monthly revenue</th>
+          <th>Edward's Azure</th>
+          <th>Net margin</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Break-even</td><td>1</td><td>9 devices</td><td>$18</td><td class="gold">$18</td><td>0%</td></tr>
+        <tr><td>First customer (SA)</td><td>1</td><td>50 devices</td><td>$100</td><td class="gold">$18</td><td>82%</td></tr>
+        <tr><td>Early traction</td><td>5</td><td>80 devices</td><td>$800</td><td class="gold">$20</td><td>97%</td></tr>
+        <tr class="highlight"><td><strong>Meaningful revenue</strong></td><td><strong>20</strong></td><td><strong>100 devices</strong></td><td class="gold"><strong>$4,000</strong></td><td class="gold">$25</td><td>99%</td></tr>
+        <tr><td>Growing business</td><td>50</td><td>120 devices</td><td>$12,000</td><td class="gold">$60</td><td>99%</td></tr>
+        <tr class="highlight"><td><strong>Real business</strong></td><td><strong>100</strong></td><td><strong>200 devices</strong></td><td class="gold"><strong>$40,000</strong></td><td class="gold">$200</td><td>99%</td></tr>
+        <tr><td>Scale</td><td>500</td><td>150 devices</td><td>$150,000</td><td class="gold">$800</td><td>99%</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px;color:var(--muted)">Note: Azure costs shown are illustrative. Real costs scale linearly with storage volume, not device count. At 100 customers the Azure bill is still a rounding error on revenue.</p>
+  </section>
+
+  <section>
+    <div class="section-label">The Business Entity — Cape Town</div>
+    <div class="entity-grid">
+      <div class="entity-card sa">
+        <div class="entity-flag">🇿🇦</div>
+        <h3>South Africa Entity</h3>
+        <p style="font-size:14px;color:var(--muted);margin:4px 0 0;line-height:1.6">Riyadh Cloete sets up and operates the South African entity. Bank account, company registration, and first customer relationships all handled in-country.</p>
+        <ul>
+          <li>Riyadh Cloete — Cape Town, South Africa</li>
+          <li>Company registration in SA (Pty Ltd)</li>
+          <li>South African bank account for ZAR transactions</li>
+          <li>First commercial customers via Riyadh's network</li>
+          <li>Local currency billing capability (ZAR)</li>
+          <li>Removes USD billing barrier for SA customers</li>
+        </ul>
+      </div>
+      <div class="entity-card">
+        <div class="entity-flag">🌍</div>
+        <h3>Why Cape Town First</h3>
+        <p style="font-size:14px;color:var(--muted);margin:4px 0 0;line-height:1.6">South Africa is the right beachhead for the African market.</p>
+        <ul>
+          <li>Largest tech ecosystem in Sub-Saharan Africa</li>
+          <li>Strong SMB and MSP community</li>
+          <li>English-language market — no localisation needed</li>
+          <li>Gateway to rest of Africa (Nigeria, Kenya, Ghana)</li>
+          <li>Existing RMM market awareness — users know what it is</li>
+          <li>NTS (local competitor) proves demand exists</li>
+          <li>Riyadh already has the relationships</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">The Moats — Why We Stay Ahead</div>
+    <div class="moat-grid">
+      <div class="moat-item">
+        <h3>💰 Price</h3>
+        <p>At $2/device we are 46% cheaper than NinjaOne's lowest accessible price. At the African SMB scale (20–100 devices), we cost less per month than a single NinjaOne sales call. Price is a moat when the difference is structural, not just temporary.</p>
+      </div>
+      <div class="moat-item">
+        <h3>🔧 Custom Checks Framework</h3>
+        <p>Tenants define their own health signals. This is not a feature — it's a platform capability. Any customer who builds their TenMAID/Genesys equivalent into Wimpy becomes deeply embedded. Switching cost is high because they'd lose their custom monitoring logic.</p>
+      </div>
+      <div class="moat-item">
+        <h3>✅ Proof at Scale</h3>
+        <p>"We run this on 1,500 devices across 18 offices in 6 countries" is a sales statement no competitor can match at this price point. TEN Group is the living proof-of-concept. Every new customer buys knowing it already works at scale.</p>
+      </div>
+      <div class="moat-item">
+        <h3>🤝 Trust</h3>
+        <p>Published price. No contract. No minimum. Cancel any time. No salesperson to call. The entire RMM market is defined by vendor lock-in and pricing opacity. Wimpy's transparency is a moat — it creates loyalty before the customer even signs up.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>Wimpy Master Plan — 05 Business Model — December 2026</p>
+  <div class="footer-nav">
+    <a href="04-technical-architecture.html">← Technical Architecture</a>
+    <a href="06-roadmap.html">Roadmap & Go-to-Market →</a>
+  </div>
+</footer>
+
+</body>
+</html>

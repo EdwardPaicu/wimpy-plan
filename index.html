@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wimpy — Master Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#0D0D0D;
+    --surface:#1A1A1A;
+    --surface2:#222;
+    --border:#2A2A2A;
+    --gold:#F0A500;
+    --gold-light:#FFD166;
+    --text:#F5F5F5;
+    --muted:#888;
+    --green:#22C55E;
+    --amber:#F59E0B;
+    --red:#EF4444;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,13,13,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:64px}
+  .nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .nav-logo svg{width:36px;height:36px}
+  .nav-logo span{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:var(--text);letter-spacing:-0.5px}
+  .nav-logo span em{color:var(--gold);font-style:normal}
+  .nav-label{font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:120px 48px 80px;text-align:center;position:relative;overflow:hidden}
+  .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(240,165,0,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(240,165,0,0.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+  .hero-glow{position:absolute;top:20%;left:50%;transform:translateX(-50%);width:600px;height:300px;background:radial-gradient(ellipse,rgba(240,165,0,0.12) 0%,transparent 70%);pointer-events:none}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(240,165,0,0.1);border:1px solid rgba(240,165,0,0.3);border-radius:100px;padding:6px 16px;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:32px}
+  .hero-badge span{width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+  .hero h1{font-family:'Syne',sans-serif;font-size:clamp(56px,8vw,96px);font-weight:800;line-height:1;letter-spacing:-3px;margin-bottom:24px}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero-sub{font-size:clamp(16px,2vw,20px);color:var(--muted);font-weight:300;line-height:1.6;max-width:580px;margin:0 auto 48px}
+  .hero-meta{display:flex;gap:48px;justify-content:center;margin-bottom:72px}
+  .hero-meta-item{text-align:center}
+  .hero-meta-item .val{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--gold)}
+  .hero-meta-item .lbl{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+  .divider{width:1px;background:var(--border);align-self:stretch}
+
+  /* PAGES GRID */
+  .pages{padding:0 48px 120px;max-width:1100px;margin:0 auto}
+  .pages-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:40px;text-align:center}
+  .pages-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .page-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:32px;text-decoration:none;color:var(--text);transition:all 200ms ease;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:16px}
+  .page-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(240,165,0,0.04) 0%,transparent 60%);opacity:0;transition:opacity 200ms}
+  .page-card:hover{border-color:rgba(240,165,0,0.4);transform:translateY(-2px);box-shadow:0 20px 40px rgba(0,0,0,0.4)}
+  .page-card:hover::before{opacity:1}
+  .page-num{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);opacity:0.7}
+  .page-icon{font-size:32px;margin-bottom:4px}
+  .page-card h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;line-height:1.2}
+  .page-card p{font-size:13px;color:var(--muted);line-height:1.6;font-weight:300}
+  .page-arrow{margin-top:auto;color:var(--gold);font-size:18px;transition:transform 200ms}
+  .page-card:hover .page-arrow{transform:translateX(4px)}
+  .page-card.featured{background:linear-gradient(135deg,#1A1500 0%,#1A1A1A 100%);border-color:rgba(240,165,0,0.3)}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-items:center;justify-content:space-between}
+  footer p{font-size:12px;color:var(--muted)}
+  .footer-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;color:var(--muted)}
+  .footer-logo em{color:var(--gold);font-style:normal}
+
+  /* LOGO SVG */
+  .wimpy-mark{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <svg viewBox="0 0 36 36">
+      <polyline class="wimpy-mark" points="2,22 7,22 10,10 14,28 18,16 22,24 26,18 29,22 34,22"/>
+    </svg>
+    <span>Wimpy<em>.</em></span>
+  </a>
+  <span class="nav-label">Master Plan — December 2026</span>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-badge"><span></span>Confidential — Internal Document</div>
+  <h1>The Plan to<br>Kill the <em>RMM Giants.</em></h1>
+  <p class="hero-sub">A $2/device/month monitoring platform built for the businesses NinjaOne ignores. Starting in Africa. Built on truth, not venture capital.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <div class="val">$2</div>
+      <div class="lbl">Per device / month</div>
+    </div>
+    <div class="divider"></div>
+    <div class="hero-meta-item">
+      <div class="val">1,500</div>
+      <div class="lbl">Test devices (TEN)</div>
+    </div>
+    <div class="divider"></div>
+    <div class="hero-meta-item">
+      <div class="val">$0</div>
+      <div class="lbl">VC funding needed</div>
+    </div>
+    <div class="divider"></div>
+    <div class="hero-meta-item">
+      <div class="val">Africa</div>
+      <div class="lbl">First market</div>
+    </div>
+  </div>
+</section>
+
+<section class="pages">
+  <p class="pages-title">Navigate the Plan</p>
+  <div class="pages-grid">
+
+    <a href="01-executive-summary.html" class="page-card featured">
+      <div class="page-num">01</div>
+      <div class="page-icon">⚡</div>
+      <h3>Executive Summary</h3>
+      <p>What Wimpy is, why it exists, the opportunity, the team, and the one-page version of everything.</p>
+      <div class="page-arrow">→</div>
+    </a>
+
+    <a href="02-market-analysis.html" class="page-card">
+      <div class="page-num">02</div>
+      <div class="page-icon">📊</div>
+      <h3>Market Analysis</h3>
+      <p>Who the competitors are, what they cost, what users hate about them, and exactly where Wimpy fits.</p>
+      <div class="page-arrow">→</div>
+    </a>
+
+    <a href="03-product-features.html" class="page-card">
+      <div class="page-num">03</div>
+      <div class="page-icon">🧩</div>
+      <h3>Product & Features</h3>
+      <p>The full feature set across V1, V2 and Premium tiers. The Frankenstein list. The custom checks framework.</p>
+      <div class="page-arrow">→</div>
+    </a>
+
+    <a href="04-technical-architecture.html" class="page-card">
+      <div class="page-num">04</div>
+      <div class="page-icon">🏗️</div>
+      <h3>Technical Architecture</h3>
+      <p>Agent design, server stack, database schema, two-track development model, GitHub references, security.</p>
+      <div class="page-arrow">→</div>
+    </a>
+
+    <a href="05-business-model.html" class="page-card">
+      <div class="page-num">05</div>
+      <div class="page-icon">💰</div>
+      <h3>Business Model</h3>
+      <p>Pricing, unit economics, Azure cost projections, revenue milestones, and the Cape Town entity structure.</p>
+      <div class="page-arrow">→</div>
+    </a>
+
+    <a href="06-roadmap.html" class="page-card">
+      <div class="page-num">06</div>
+      <div class="page-icon">🗺️</div>
+      <h3>Roadmap & Go-to-Market</h3>
+      <p>Build phases, timeline, TEN pilot plan, first customer strategy, Riyadh Cloete's role, and launch.</p>
+      <div class="page-arrow">→</div>
+    </a>
+
+  </div>
+</section>
+
+<footer>
+  <p>Wimpy — Confidential. December 2026. Edward Paicu.</p>
+  <div class="footer-logo">Wimpy<em>.</em></div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wimpy — 02 Market Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#0D0D0D;--surface:#1A1A1A;--surface2:#222;--border:#2A2A2A;--gold:#F0A500;--gold-light:#FFD166;--text:#F5F5F5;--muted:#888;--green:#22C55E;--amber:#F59E0B;--red:#EF4444}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,13,13,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:64px}
+  .nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .nav-logo svg{width:32px;height:32px}
+  .wimpy-mark{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+  .nav-logo span{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--text)}
+  .nav-logo span em{color:var(--gold);font-style:normal}
+  .nav-links{display:flex;gap:8px}
+  .nav-links a{font-size:12px;color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:6px;transition:all 150ms}
+  .nav-links a:hover{color:var(--text);background:var(--surface)}
+  .nav-links a.active{color:var(--gold);background:rgba(240,165,0,0.1)}
+  .page-nav{display:flex;gap:12px}
+  .page-nav a{font-size:12px;color:var(--muted);text-decoration:none;padding:6px 14px;border:1px solid var(--border);border-radius:6px;transition:all 150ms}
+  .page-nav a:hover{color:var(--text);border-color:var(--gold)}
+  .wrap{max-width:960px;margin:0 auto;padding:100px 48px 80px}
+  .page-header{margin-bottom:64px}
+  .page-tag{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+  .page-header h1{font-family:'Syne',sans-serif;font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1.05;letter-spacing:-2px;margin-bottom:20px}
+  .page-header h1 em{font-style:normal;color:var(--gold)}
+  .page-header p{font-size:18px;color:var(--muted);font-weight:300;line-height:1.7;max-width:620px}
+  section{margin-bottom:64px}
+  .section-label{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;display:flex;align-items:center;gap:12px}
+  .section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+  h2{font-family:'Syne',sans-serif;font-size:28px;font-weight:700;margin-bottom:16px;letter-spacing:-0.5px}
+  h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:10px}
+  p{font-size:15px;color:#C0C0C0;line-height:1.75;font-weight:300;margin-bottom:16px}
+  strong{color:var(--text);font-weight:500}
+
+  /* COMPETITOR TABLE */
+  .comp-table{width:100%;border-collapse:collapse;margin-bottom:16px}
+  .comp-table th{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 16px;border-bottom:1px solid var(--border)}
+  .comp-table td{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,0.04);font-size:14px;color:#C0C0C0;vertical-align:top}
+  .comp-table tr:last-child td{border-bottom:none}
+  .comp-table tr.wimpy-row td{background:rgba(240,165,0,0.06);color:var(--text)}
+  .comp-table tr.wimpy-row td:first-child{color:var(--gold);font-weight:600;font-family:'Syne',sans-serif}
+  .badge{display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;letter-spacing:0.5px}
+  .badge.red{background:rgba(239,68,68,0.15);color:var(--red)}
+  .badge.green{background:rgba(34,197,94,0.15);color:var(--green)}
+  .badge.amber{background:rgba(240,165,0,0.15);color:var(--gold)}
+  .badge.muted{background:rgba(255,255,255,0.06);color:var(--muted)}
+
+  /* PAIN CARDS */
+  .pains{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .pain-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;position:relative;overflow:hidden}
+  .pain-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--red)}
+  .pain-num{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;color:rgba(239,68,68,0.1);position:absolute;top:12px;right:16px;line-height:1}
+  .pain-card h3{font-size:15px;margin-bottom:8px}
+  .pain-card p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+  .pain-source{font-size:11px;color:rgba(240,165,0,0.6);margin-top:12px;font-style:italic}
+
+  /* OPPORTUNITY CARDS */
+  .opps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  .opp{background:var(--surface);border:1px solid rgba(240,165,0,0.2);border-radius:12px;padding:24px}
+  .opp-icon{font-size:28px;margin-bottom:12px}
+  .opp h3{font-size:15px;margin-bottom:8px}
+  .opp p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+
+  /* MARKET SIZE */
+  .market-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .market-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center}
+  .market-val{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--gold);line-height:1;margin-bottom:8px}
+  .market-lbl{font-size:12px;color:var(--muted);line-height:1.5}
+
+  /* REVIEW QUOTES */
+  .quotes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .quote{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px}
+  .quote-text{font-size:14px;color:#C0C0C0;line-height:1.7;font-style:italic;margin-bottom:16px}
+  .quote-text::before{content:'"';color:var(--gold);font-size:24px;font-family:'Syne',sans-serif;font-weight:800;line-height:0;vertical-align:-8px;margin-right:4px}
+  .quote-source{font-size:11px;color:var(--muted);letter-spacing:0.5px}
+  .quote-source span{color:var(--gold)}
+
+  /* POSITIONING */
+  .position-map{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:40px;position:relative}
+  .axis-x{position:absolute;bottom:40px;left:40px;right:40px;height:1px;background:var(--border)}
+  .axis-y{position:absolute;left:50%;top:40px;bottom:40px;width:1px;background:var(--border)}
+  .axis-label-x-left{position:absolute;bottom:24px;left:40px;font-size:11px;color:var(--muted)}
+  .axis-label-x-right{position:absolute;bottom:24px;right:40px;font-size:11px;color:var(--muted)}
+  .axis-label-y-top{position:absolute;top:24px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted)}
+  .axis-label-y-bottom{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted)}
+  .pos-dot{position:absolute;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%)}
+  .pos-label{position:absolute;font-size:12px;font-weight:600;white-space:nowrap;transform:translate(-50%,-50%)}
+  .map-inner{height:320px;position:relative}
+
+  footer{border-top:1px solid var(--border);padding:24px 48px;display:flex;align-items:center;justify-content:space-between;margin-top:80px}
+  footer p{font-size:12px;color:var(--muted)}
+  .footer-nav{display:flex;gap:16px}
+  .footer-nav a{font-size:12px;color:var(--muted);text-decoration:none;transition:color 150ms}
+  .footer-nav a:hover{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <svg viewBox="0 0 36 36"><polyline class="wimpy-mark" points="2,22 7,22 10,10 14,28 18,16 22,24 26,18 29,22 34,22"/></svg>
+    <span>Wimpy<em>.</em></span>
+  </a>
+  <div class="nav-links">
+    <a href="01-executive-summary.html">01 Executive Summary</a>
+    <a href="02-market-analysis.html" class="active">02 Market</a>
+    <a href="03-product-features.html">03 Product</a>
+    <a href="04-technical-architecture.html">04 Technical</a>
+    <a href="05-business-model.html">05 Business</a>
+    <a href="06-roadmap.html">06 Roadmap</a>
+  </div>
+  <div class="page-nav">
+    <a href="01-executive-summary.html">← Previous</a>
+    <a href="03-product-features.html">Next →</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <div class="page-header">
+    <div class="page-tag">02 — Market Analysis</div>
+    <h1>They charge too much<br>and <em>deliver too little.</em></h1>
+    <p>558 Reddit reviews. 640+ MSP forum posts. 1,700+ verified G2 reviews. Here's what the market actually says about the tools that run IT today.</p>
+  </div>
+
+  <section>
+    <div class="section-label">Market Size — Africa</div>
+    <div class="market-grid">
+      <div class="market-card">
+        <div class="market-val">54</div>
+        <div class="market-lbl">Countries in Africa with growing SMB sectors and IT adoption</div>
+      </div>
+      <div class="market-card">
+        <div class="market-val">640M+</div>
+        <div class="market-lbl">SMB-owned devices across Africa with no affordable monitoring solution</div>
+      </div>
+      <div class="market-card">
+        <div class="market-val">$0</div>
+        <div class="market-lbl">What NinjaOne, Datto, or Atera have done to serve the African market at an accessible price point</div>
+      </div>
+    </div>
+    <br>
+    <div class="market-grid">
+      <div class="market-card">
+        <div class="market-val">R5.75</div>
+        <div class="market-lbl">What NTS charges in ZAR (~$0.30). The only Africa-aware competitor. Limited features, early stage.</div>
+      </div>
+      <div class="market-card">
+        <div class="market-val">$3.75</div>
+        <div class="market-lbl">NinjaOne's minimum realistic per-device cost for small deployments — plus 50-device minimum</div>
+      </div>
+      <div class="market-card" style="border-color:rgba(240,165,0,0.3)">
+        <div class="market-val" style="color:var(--gold-light)">$2.00</div>
+        <div class="market-lbl">Wimpy's price. No minimum. No contract. No surprises. Beats everyone on price by 46%+.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Competitor Landscape</div>
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Price model</th>
+          <th>Real cost (small biz)</th>
+          <th>Min commitment</th>
+          <th>Setup complexity</th>
+          <th>Africa-ready?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>NinjaOne</strong></td>
+          <td>Per device, quote-only</td>
+          <td>~$3.75/device</td>
+          <td><span class="badge red">50 devices</span></td>
+          <td><span class="badge amber">Medium</span></td>
+          <td><span class="badge red">No</span></td>
+        </tr>
+        <tr>
+          <td><strong>Datto RMM</strong></td>
+          <td>Per device, quote-only</td>
+          <td>~$2–4/device</td>
+          <td><span class="badge red">Negotiated</span></td>
+          <td><span class="badge amber">Medium</span></td>
+          <td><span class="badge red">No</span></td>
+        </tr>
+        <tr>
+          <td><strong>Atera</strong></td>
+          <td>Per technician, unlimited devices</td>
+          <td>$149–$219/tech/month</td>
+          <td><span class="badge amber">1 tech seat</span></td>
+          <td><span class="badge green">Low</span></td>
+          <td><span class="badge red">USD only</span></td>
+        </tr>
+        <tr>
+          <td><strong>ConnectWise</strong></td>
+          <td>Per device + PSA bundle</td>
+          <td>$$$, enterprise</td>
+          <td><span class="badge red">Enterprise</span></td>
+          <td><span class="badge red">Very High</span></td>
+          <td><span class="badge red">No</span></td>
+        </tr>
+        <tr>
+          <td><strong>Syncro</strong></td>
+          <td>Per technician</td>
+          <td>$129–$179/tech/month</td>
+          <td><span class="badge amber">1 tech seat</span></td>
+          <td><span class="badge green">Low</span></td>
+          <td><span class="badge red">USD only</span></td>
+        </tr>
+        <tr>
+          <td><strong>Pulseway</strong></td>
+          <td>Per device</td>
+          <td>Scales poorly, hidden</td>
+          <td><span class="badge amber">None stated</span></td>
+          <td><span class="badge amber">Medium</span></td>
+          <td><span class="badge red">No</span></td>
+        </tr>
+        <tr>
+          <td><strong>NTS (SA)</strong></td>
+          <td>Per device in ZAR</td>
+          <td>R5.75 (~$0.30)</td>
+          <td><span class="badge green">None</span></td>
+          <td><span class="badge green">Low</span></td>
+          <td><span class="badge amber">SA only, early stage</span></td>
+        </tr>
+        <tr class="wimpy-row">
+          <td>Wimpy</td>
+          <td>Per device, published</td>
+          <td><strong>$2/device flat</strong></td>
+          <td><span class="badge green">None</span></td>
+          <td><span class="badge green">5 minutes</span></td>
+          <td><span class="badge green">Built for it</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px;color:var(--muted)">Sources: G2, Capterra, NinjaOne pricing page, Atera pricing page, r/msp, allocentra.co.za — December 2026</p>
+  </section>
+
+  <section>
+    <div class="section-label">What 640+ Real Users Complained About</div>
+    <div class="pains">
+      <div class="pain-card">
+        <div class="pain-num">1</div>
+        <h3>Pricing shock & vendor lock-in</h3>
+        <p>10–20% annual price increases. 60-day cancellation clauses. No published rate cards. Sales teams that delay your cancellation by weeks to charge extra months.</p>
+        <div class="pain-source">Source: G2 reviews, r/msp (558 posts), NinjaOne Capterra reviews</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">2</div>
+        <h3>Alert fatigue — noise kills trust</h3>
+        <p>"Monitor noise" is the #2 Reddit complaint. Alerts fire for every blip. Technicians stop reading them. When something real happens, it's buried in the noise.</p>
+        <div class="pain-source">Source: r/msp recurring theme, Datto RMM G2 reviews (21 mentions)</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">3</div>
+        <h3>Reporting is universally terrible</h3>
+        <p>Every single major product — NinjaOne, Datto, Syncro, Atera — hammered for bad reporting. Can't customise. Can't roll up cross-client. Users export to Excel manually.</p>
+        <div class="pain-source">Source: Syncro G2 (35 mentions "difficult reporting"), Datto (14 mentions)</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">4</div>
+        <h3>No cross-fleet view</h3>
+        <p>Datto specifically criticised: per-client view only. Same failing patch hitting 4 customers looks like 4 unrelated tickets. No fleet-wide answer. MSPs manually click through each account.</p>
+        <div class="pain-source">Source: Datto r/msp pain-point analysis, Crosswatch.io research</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">5</div>
+        <h3>Too complex for small teams</h3>
+        <p>ConnectWise needs a certified consultant to set up. Users describe multi-day onboarding, dedicated admins to configure it, and paying for features they never use.</p>
+        <div class="pain-source">Source: ConnectWise G2 reviews, SoftwareSuggest reviews</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">6</div>
+        <h3>USD billing breaks African MSPs</h3>
+        <p>Bank cards declined on USD transactions. Exchange rate swings make budgeting impossible. A ZAR-billed MSP with 400 devices paying NinjaOne sees unpredictable monthly costs.</p>
+        <div class="pain-source">Source: allocentra.co.za, r/msp South Africa threads, NTS.software</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">What Users Actually Love (The Bar We Must Hit)</div>
+    <div class="quotes">
+      <div class="quote">
+        <div class="quote-text">NinjaOne hands down best support and #1 in patching. Awesome product and awesome customer support. Ninja is the go-to these days.</div>
+        <div class="quote-source"><span>NinjaOne</span> — Reddit r/msp, 44 reviews, 4.5/5</div>
+      </div>
+      <div class="quote">
+        <div class="quote-text">DattoRMM — the built-in scripts and automations well executed and things just make sense. Best in class today.</div>
+        <div class="quote-source"><span>Datto RMM</span> — Reddit r/msp, 34 reviews, 4.2/5</div>
+      </div>
+      <div class="quote">
+        <div class="quote-text">Atera is worth taking a look at, has everything you are asking for. Honestly surprised to see nobody mention Atera yet. Shit is golden.</div>
+        <div class="quote-source"><span>Atera</span> — Reddit r/msp, 34 reviews, 4.1/5</div>
+      </div>
+      <div class="quote">
+        <div class="quote-text">We built NTS so the math actually works: R5 per endpoint per month, remote support included, unlimited technicians. Disruption, because the big boys have been calling the shots for too long.</div>
+        <div class="quote-source"><span>NTS.software</span> — South Africa RMM, nts.software</div>
+      </div>
+    </div>
+    <br>
+    <p><strong>The pattern:</strong> People love tools that are simple, work reliably, and have responsive support. They hate pricing complexity, lock-in, and products that require a consultant to operate. Wimpy targets both — simple and trustworthy — while adding what none of them have: a price that works for Africa.</p>
+  </section>
+
+  <section>
+    <div class="section-label">The Gap Nobody Is Filling</div>
+    <div class="opps">
+      <div class="opp">
+        <div class="opp-icon">🌍</div>
+        <h3>Africa at any price</h3>
+        <p>NinjaOne has a $1.50 floor — for 10,000+ devices on multi-year contracts. A 20-device SMB in Nairobi cannot access NinjaOne. Wimpy works from device 1.</p>
+      </div>
+      <div class="opp">
+        <div class="opp-icon">📉</div>
+        <h3>Offline-first agent</h3>
+        <p>No RMM product explicitly designs for 3G/4G intermittent connectivity. Queue failed heartbeats, batch on reconnect. This is a real requirement in Africa. Nobody does it.</p>
+      </div>
+      <div class="opp">
+        <div class="opp-icon">📧</div>
+        <h3>Plain-English weekly digest</h3>
+        <p>Every Monday: "3 devices need attention. 1 disk filling in 14 days." No login required. The IT manager reads it on their phone. Zero competitors send this.</p>
+      </div>
+      <div class="opp">
+        <div class="opp-icon">🔍</div>
+        <h3>Cross-fleet failure detection</h3>
+        <p>Same error appearing on 20 devices simultaneously = one alert, not 20 tickets. "Chrome update failing across London and Cape Town." Pattern detection nobody does at this price.</p>
+      </div>
+      <div class="opp">
+        <div class="opp-icon">⚙️</div>
+        <h3>Custom checks per tenant</h3>
+        <p>Define your own health signals. TEN uses TenMAID + Genesys. A hospital uses their patient system. No $2/month tool offers this. The moat.</p>
+      </div>
+      <div class="opp">
+        <div class="opp-icon">💳</div>
+        <h3>Published price. No calls.</h3>
+        <p>NinjaOne, Datto, N-able: all quote-only. You cannot know the price without talking to a salesperson. Wimpy: $2. Full stop. Trust built before signup.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Why We Win in Africa Specifically</div>
+    <p>The South African and broader African IT market has a specific profile that plays entirely in Wimpy's favour:</p>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:32px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+        <div>
+          <h3 style="margin-bottom:16px;color:var(--gold)">The African SMB IT Reality</h3>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:12px">
+            <li style="font-size:14px;color:#C0C0C0;padding-left:20px;position:relative"><span style="position:absolute;left:0;color:var(--gold)">→</span> 1–3 person IT teams managing 50–300 devices</li>
+            <li style="font-size:14px;color:#C0C0C0;padding-left:20px;position:relative"><span style="position:absolute;left:0;color:var(--gold)">→</span> Budget is tight — every USD cost scrutinised</li>
+            <li style="font-size:14px;color:#C0C0C0;padding-left:20px;position:relative"><span style="position:absolute;left:0;color:var(--gold)">→</span> Internet: 3G/4G, unreliable, expensive per MB</li>
+            <li style="font-size:14px;color:#C0C0C0;padding-left:20px;position:relative"><span style="position:absolute;left:0;color:var(--gold)">→</span> Hardware: older Windows devices, Windows 7/8 still common</li>
+            <li style="font-size:14px;color:#C0C0C0;padding-left:20px;position:relative"><span style="position:absolute;left:0;color:var(--gold)">→</span> No Microsoft 365 / Intune in most SMBs</li>
+            <li style="font-size:14px;color:#C0C0C0;padding-left:20px;position:relative"><span style="position:absolute;left:0;color:var(--gold)">→</span> Device theft is a real operational concern</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="margin-bottom:16px;color:var(--gold)">How Wimpy Was Designed For This</h3>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:12px">
+            <li style="font-size:14px;color:#C0C0C0;padding-left:20px;position:relative"><span style="position:absolute;left:0;color:var(--green)">✓</span> No MDM needed — double-click .exe install</li>
+            <li style="font-size:14px;color:#C0C0C0;padding-left:20px;position:relative"><span style="position:absolute;left:0;color:var(--green)">✓</span> $2 flat — no negotiations, no surprise bills</li>
+            <li style="font-size:14px;color:#C0C0C0;padding-left:20px;position:relative"><span style="position:absolute;left:0;color:var(--green)">✓</span> 2KB heartbeat — designed for slow connections</li>
+            <li style="font-size:14px;color:#C0C0C0;padding-left:20px;position:relative"><span style="position:absolute;left:0;color:var(--green)">✓</span> Works on Windows 7+ — old hardware supported</li>
+            <li style="font-size:14px;color:#C0C0C0;padding-left:20px;position:relative"><span style="position:absolute;left:0;color:var(--green)">✓</span> No Microsoft 365 required — email/password auth</li>
+            <li style="font-size:14px;color:#C0C0C0;padding-left:20px;position:relative"><span style="position:absolute;left:0;color:var(--green)">✓</span> IP geolocation per heartbeat — stolen device tracking</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>Wimpy Master Plan — 02 Market Analysis — December 2026</p>
+  <div class="footer-nav">
+    <a href="01-executive-summary.html">← Executive Summary</a>
+    <a href="03-product-features.html">Product & Features →</a>
+  </div>
+</footer>
+
+</body>
+</html>
